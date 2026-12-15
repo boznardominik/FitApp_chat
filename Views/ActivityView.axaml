@@ -1,0 +1,112 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="980" d:DesignHeight="700"
+             x:CompileBindings="True"
+             xmlns:vm="using:FitApp_Test_1.ViewModels"
+             x:DataType="vm:ActivityViewModel"
+             x:Class="FitApp_Test_1.Views.ActivityView">
+
+              <Grid RowDefinitions="Auto,Auto,Auto,*" RowSpacing="18">
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+            <StackPanel Spacing="3">
+             
+                <TextBlock Text="Activities" FontSize="25" FontWeight="Bold" Foreground="#172033"/>
+            </StackPanel>
+            <Border Grid.Column="1" Background="#E8F1FF" CornerRadius="12" Padding="14,9" VerticalAlignment="Center">
+                <TextBlock Text="{Binding SumActivities, StringFormat='{}{0} total activities'}" Foreground="#2563EB" FontWeight="SemiBold"/>
+            </Border>
+        </Grid>
+        <Grid Grid.Row="1" ColumnDefinitions="1.1*,*" ColumnSpacing="16">
+            <Border Background="White" CornerRadius="16" Padding="20" BorderBrush="#E5EAF1" BorderThickness="1">
+                <StackPanel Spacing="12">
+                    <StackPanel Spacing="3" Margin="0,0,0,3">
+                        <TextBlock Text="Add activity" FontSize="17" FontWeight="Bold" Foreground="#172033"/>
+                        <TextBlock Text="Enter data of your activity" Foreground="#64748B" FontSize="12"/>
+                    </StackPanel>
+                    <TextBox Text="{Binding TitleIn, Mode=TwoWay}" Watermark="Title of activity (not important)"/>
+                    <ComboBox ItemsSource="{Binding Types}" SelectedItem="{Binding TypeIn, Mode=TwoWay}"/>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="Pace" Foreground="#475569" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="1" Text="{Binding PaceIn, StringFormat='{}{0:F1} min/ km'}" Foreground="#2563EB" FontWeight="Bold"/>
+                    </Grid>
+                    <Slider Minimum="{Binding PaceMin}" Maximum="{Binding PaceMax}" Value="{Binding PaceIn, Mode=TwoWay}" IsSnapToTickEnabled="True" TickFrequency="0.1"/>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <StackPanel Spacing="5">
+                            <TextBlock Text="Distance (km)" FontSize="12" Foreground="#475569" FontWeight="SemiBold"/>
+                            <TextBox Text="{Binding DistanceIn, Mode=TwoWay}" Watermark="npr. 5,2"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Spacing="5">
+                            <TextBlock Text="Elevation (m)" FontSize="12" Foreground="#475569" FontWeight="SemiBold"/>
+                            <TextBox Text="{Binding ElevationIn, Mode=TwoWay}" Watermark="npr. 120"/>
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock Text="{Binding ErrorMessage}" Foreground="#DC2626" TextWrapping="Wrap"/>
+                    <Button Content="＋  Save activity" Command="{Binding AddActivityCommand}" Classes="primary" HorizontalAlignment="Stretch"/>
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="1" Background="#172033" CornerRadius="16" Padding="22" IsVisible="{Binding DetailsVsibility}">
+                <StackPanel Spacing="14" VerticalAlignment="Center">
+                    <TextBlock Text="SELECTED ACTIVITY" Foreground="#94A3B8" FontSize="10" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding SelectedUI.DisplayTitle}" Foreground="White" FontSize="21" FontWeight="Bold" TextWrapping="Wrap"/>
+                    <Border Background="{Binding SelectedUI.BackColour}" CornerRadius="7" Padding="7,2" HorizontalAlignment="Left">
+                        <TextBlock Text="{Binding TypeU}" Foreground="{Binding SelectedUI.DifColour}"  FontSize="12" FontWeight="Bold" TextWrapping="Wrap"/>
+                    </Border>
+                    <Border Height="1" Background="#344155"/>
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="12">
+                        <TextBlock Text="Burned" Foreground="#CBD5E1"/><TextBlock Grid.Column="1" Text="{Binding Cal, StringFormat='{}{0:F0} kcal'}" Foreground="White" FontWeight="Bold"/>
+                        <TextBlock Grid.Row="1" Text="On kilometer" Foreground="#CBD5E1"/><TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Calkm, StringFormat='{}{0:F1} kcal/km'}" Foreground="White"/>
+                        <TextBlock Grid.Row="2" Text="Speed" Foreground="#CBD5E1"/><TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding Speed, StringFormat='{}{0:F2} km/h'}" Foreground="White"/>
+                        <TextBlock Grid.Row="3" Text="Time" Foreground="#CBD5E1"/><TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding Time}" Foreground="White"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="1" Background="White" CornerRadius="16" Padding="22" BorderBrush="#E5EAF1" BorderThickness="1" IsVisible="{Binding !DetailsVsibility}">
+                <StackPanel VerticalAlignment="Center" Spacing="8">
+                    <TextBlock Text="Select activity" FontSize="18" FontWeight="Bold" Foreground="#172033"/>
+                    <TextBlock Text="Click on one of the activities to see get more information." Foreground="#64748B" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto,Auto,Auto,Auto" ColumnSpacing="10" VerticalAlignment="Center">
+            <TextBlock Text="Activities" FontSize="17" FontWeight="Bold" Foreground="#172033" VerticalAlignment="Center"/>
+            <TextBox Grid.Column="1" Width="220" Text="{Binding Search, Mode=TwoWay}" Watermark="⌕  search"/>
+            <ComboBox Grid.Column="2" ItemsSource="{Binding SortOptions}" SelectedItem="{Binding SelectedSort, Mode=TwoWay}" Width="145"/>
+            <Button Grid.Column="3" Content="Sort" Command="{Binding SortCommand}"/>
+            <Button Grid.Column="4" Content="Delete" Command="{Binding RemoveSelectedCommand}" Classes="danger"/>
+        </Grid>
+        <!-- ItemsSource je seznam za prikaz; SelectedItem dvosmerno poveže izbiro. -->
+        <ListBox Grid.Row="3" ItemsSource="{Binding ActivitiesUI}" SelectedItem="{Binding SelectedUI, Mode=TwoWay}" SelectionMode="Single">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="White" CornerRadius="12" Padding="14" Margin="0,0,0,8" BorderBrush="#E5EAF1" BorderThickness="1">
+                        <Grid ColumnDefinitions="34,*,Auto" ColumnSpacing="12">
+                            <Border Width="34" Height="34" CornerRadius="10" Background="#EFF6FF" VerticalAlignment="Center">
+                                <TextBlock Text="●" Foreground="#3B82F6" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding DisplayTitle}" FontWeight="Bold" Foreground="#172033" FontSize="14"/>
+                                <Border Background="{Binding BackColour}" CornerRadius="7" Padding="7,2" HorizontalAlignment="Left">
+                                    <TextBlock Text="{Binding Activity.Type}" Foreground="{Binding DifColour}" FontSize="11" FontWeight="SemiBold"/>
+                                </Border>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="20" VerticalAlignment="Center">
+                                <StackPanel Spacing="2"><TextBlock Text="DISTANCE" FontSize="9" Foreground="#94A3B8"/><TextBlock Text="{Binding Activity.Distance, StringFormat='{}{0:F1} km'}" Foreground="#334155" FontWeight="SemiBold"/></StackPanel>
+                                <StackPanel Spacing="2"><TextBlock Text="PACE" FontSize="9" Foreground="#94A3B8"/><TextBlock Text="{Binding Activity.Pace, StringFormat='{}{0:F1} min / km'}" Foreground="#334155" FontWeight="SemiBold"/></StackPanel>
+                                <StackPanel Spacing="2"><TextBlock Text="CALORIES" FontSize="9" Foreground="#94A3B8"/><TextBlock Text="{Binding Kcal, StringFormat='{}{0:F0} kcal'}" Foreground="#334155" FontWeight="SemiBold"/></StackPanel>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </Grid>
+
+
+
+
+
+
+
+</UserControl>

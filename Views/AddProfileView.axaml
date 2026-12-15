@@ -1,0 +1,52 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:FitApp_Test_1.ViewModels"
+             x:DataType="vm:AddProfileViewModel"
+             x:CompileBindings="True"
+             mc:Ignorable="d" d:DesignWidth="980" d:DesignHeight="700"
+             x:Class="FitApp_Test_1.Views.AddProfileView">
+
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="650" HorizontalAlignment="Left" Spacing="20">
+            <StackPanel Spacing="3">
+               
+                <TextBlock Text="Profile info" FontSize="25" FontWeight="Bold" Foreground="#172033"/>
+            </StackPanel>
+            <Border Background="White" CornerRadius="18" Padding="26" BorderBrush="#E5EAF1" BorderThickness="1">
+                <StackPanel Spacing="18">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Name of profile" FontSize="12" FontWeight="SemiBold" Foreground="#475569"/>
+                        <TextBox Text="{Binding Name, Mode=TwoWay}" Watermark="example. Ana"/>
+                    </StackPanel>
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Spol" FontSize="12" FontWeight="SemiBold" Foreground="#475569"/>
+                        <StackPanel Orientation="Horizontal" Spacing="18">
+                            <RadioButton IsChecked="{Binding IsMale, Mode=TwoWay}" GroupName="Gender" Content="Male"/>
+                            <RadioButton IsChecked="{Binding IsFemale, Mode=TwoWay}" GroupName="Gender" Content="Female"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+                        <StackPanel Spacing="6">
+                              <TextBlock Text="Year of birh" FontSize="12" FontWeight="SemiBold" Foreground="#475569"/>
+                                <ComboBox ItemsSource="{Binding BirthYears}" SelectedItem="{Binding Birth, Mode=TwoWay}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Spacing="6"><TextBlock Text="Weight (kg)" FontSize="12" FontWeight="SemiBold" Foreground="#475569"/><TextBox Text="{Binding Weight, Mode=TwoWay}" Watermark="npr. 70"/></StackPanel>
+                    </Grid>
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Height (cm)" FontSize="12" FontWeight="SemiBold" Foreground="#475569"/>
+                        <TextBox Text="{Binding Height, Mode=TwoWay}" Watermark="npr. 175"/>
+                    </StackPanel>
+                    
+                    <TextBlock Text="{Binding ErrorMessage}" Foreground="#DC2626" TextWrapping="Wrap"/>
+                    <Button Content="Save profile" Command="{Binding SaveCommand}" Classes="primary" HorizontalAlignment="Stretch"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+
+
+
+
+</UserControl>

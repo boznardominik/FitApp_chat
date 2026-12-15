@@ -1,0 +1,47 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:FitApp_Test_1.ViewModels"
+             x:DataType="vm:ProfileViewModel"
+             x:CompileBindings="True"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="700"
+             x:Class="FitApp_Test_1.Views.ProfileView">
+  
+
+             <StackPanel Spacing="20" MaxWidth="680" HorizontalAlignment="Left">
+        <StackPanel Spacing="3">
+            
+            <TextBlock Text="My profile" FontSize="25" FontWeight="Bold" Foreground="#172033"/>
+        </StackPanel>
+        <Border Background="White" CornerRadius="18" Padding="26" BorderBrush="#E5EAF1" BorderThickness="1">
+            <StackPanel Spacing="22">
+                <StackPanel Orientation="Horizontal" Spacing="16">
+                    <Border Width="62" Height="62" CornerRadius="18" Background="#E8F1FF">
+                        <TextBlock Text="◎" FontSize="32" Foreground="#2563EB" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center" Spacing="3">
+                        <TextBlock Text="{Binding ThisProfile.Name}" FontSize="21" FontWeight="Bold" Foreground="#172033"/>
+                        <TextBlock Text="FitApp member" Foreground="#64748B"/>
+                    </StackPanel>
+                </StackPanel>
+                <Border Height="1" Background="#E8EDF3"/>
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="18" RowSpacing="16">
+                    <Border Background="#F7F9FC" CornerRadius="12" Padding="15"><StackPanel Spacing="5"><TextBlock Text="AGE" FontSize="10" FontWeight="Bold" Foreground="#94A3B8"/><TextBlock Text="{Binding Age, StringFormat='{}{0} years'}" FontSize="17" FontWeight="SemiBold" Foreground="#172033"/></StackPanel></Border>
+                    <Border Grid.Column="1" Background="#F7F9FC" CornerRadius="12" Padding="15"><StackPanel Spacing="5"><TextBlock Text="GENDER" FontSize="10" FontWeight="Bold" Foreground="#94A3B8"/><TextBlock Text="{Binding ThisProfile.Gender}" FontSize="17" FontWeight="SemiBold" Foreground="#172033"/></StackPanel></Border>
+                    <Border Grid.Row="1" Background="#F7F9FC" CornerRadius="12" Padding="15"><StackPanel Spacing="5"><TextBlock Text="WEIGHT" FontSize="10" FontWeight="Bold" Foreground="#94A3B8"/><TextBlock Text="{Binding ThisProfile.Weight, StringFormat='{}{0:F1} kg'}" FontSize="17" FontWeight="SemiBold" Foreground="#172033"/></StackPanel></Border>
+                    <Border Grid.Row="1" Grid.Column="1" Background="#F7F9FC" CornerRadius="12" Padding="15"><StackPanel Spacing="5"><TextBlock Text="HEIGHT" FontSize="10" FontWeight="Bold" Foreground="#94A3B8"/><TextBlock Text="{Binding ThisProfile.Height, StringFormat='{}{0:F0} cm'}" FontSize="17" FontWeight="SemiBold" Foreground="#172033"/></StackPanel></Border>
+                </Grid>
+                <Border Background="#EFF6FF" CornerRadius="14" Padding="18">
+                    <StackPanel Spacing="5">
+                        <TextBlock Text="ESTIMATED BASAL METABOLIC RATE" FontSize="10" FontWeight="Bold" Foreground="#2563EB"/>
+                        <TextBlock Text="{Binding Bmr, StringFormat='{}{0:F0} kcal / day'}" FontSize="23" FontWeight="Bold" Foreground="#172033"/>
+                        <TextBlock Text="Average burned calories while resting" Foreground="#64748B" FontSize="12"/>
+                       
+                    </StackPanel>
+                </Border>
+                <Button Content="Delete Profile" Command="{Binding DeleteCommand}"   Foreground="#FF0000"/>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>
